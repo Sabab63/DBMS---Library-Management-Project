@@ -516,15 +516,16 @@ async def borrow_book(
         # Find an available BOOK_ID
         cursor.execute("""
             SELECT BS.BOOK_ID
-            FROM BOOKS B
-            RIGHT JOIN BOOKS_STOCK BS
-                ON B.ISBN = BS.ISBN
-            LEFT JOIN `Transaction` T
-                ON BS.BOOK_ID = T.BOOK_ID
-                AND T.RETURN_DATE IS NULL
-           HAVING B.ISBN = %s
-            AND T.BOOK_ID IS NULL
-            LIMIT 1
+                FROM BOOKS B
+                RIGHT JOIN BOOKS_STOCK BS
+                    ON B.ISBN = BS.ISBN
+                LEFT JOIN `Transaction` T
+                    ON BS.BOOK_ID = T.BOOK_ID
+                    AND T.RETURN_DATE IS NULL
+                GROUP BY BS.BOOK_ID
+                HAVING MAX(B.ISBN = %s) = 1
+                    AND COUNT(T.BOOK_ID) = 0
+                LIMIT 1;
         """, (data.isbn,))
 
         book = cursor.fetchone()

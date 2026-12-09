@@ -119,6 +119,8 @@ project/
     └── src/
 ```
 
+[Download the project report (PDF)](<./project-report-assets/Project%20Title_%20Library%20Management%20System%20(1).pdf>)
+
 ### Run the database using the SQL files only
 
 Prerequisites: MySQL Server 8.4 must be installed and running, and the MySQL command-line client (`mysql`) must be available in your terminal. This runs the database without starting the web application or backend.

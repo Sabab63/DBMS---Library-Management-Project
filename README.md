@@ -93,6 +93,9 @@ Primary keys uniquely identify records: for example, `ISBN` identifies a book ti
 
 ```text
 project/
+├── schema.sql
+├── data.sql
+├── queries.sql
 ├── backup.sql
 ├── docker-compose.yml
 ├── backend/
@@ -114,19 +117,21 @@ Prerequisites: Docker Desktop with Docker Compose enabled.
    docker compose up --build -d
    ```
 
-3. Import the sample schema and data into the database. In Windows Command Prompt:
+3. Create the schema and add the sample data. These scripts do not drop or replace existing tables. The schema uses `IF NOT EXISTS`; the seed uses regular `INSERT` statements, so run `data.sql` only once on an empty schema. Re-running it reports duplicate primary keys rather than overwriting existing records.
 
    ```cmd
-   docker compose exec -T mysql mysql -uroot -proot123 library_management < backup.sql
+   docker compose exec -T mysql mysql -uroot -proot123 < schema.sql
+   docker compose exec -T mysql mysql -uroot -proot123 < data.sql
    ```
 
-   In PowerShell, run the same command through Command Prompt:
+   In PowerShell, run these commands through Command Prompt:
 
    ```powershell
-   cmd /c "docker compose exec -T mysql mysql -uroot -proot123 library_management < backup.sql"
+   cmd /c "docker compose exec -T mysql mysql -uroot -proot123 < schema.sql"
+   cmd /c "docker compose exec -T mysql mysql -uroot -proot123 < data.sql"
    ```
 
-   The SQL dump contains `DROP TABLE` statements, so use this import only when you intend to recreate the sample database. The MySQL service creates the database, but the schema and sample data need to be imported separately.
+   The scripts create 15 publishers, authors, books, members, and book-author links, plus 30 physical copies and 15 sample loans. The existing `backup.sql` is a destructive dump containing `DROP TABLE`; use it only if you intend to recreate the database. Run `queries.sql` to try the example reports.
 
 4. Visit:
    - Web application: <http://localhost:8081>
@@ -148,7 +153,7 @@ Stop the services with `docker compose down`. The named MySQL volume keeps datab
 
 ## Example SQL queries
 
-Run these in MySQL after importing `backup.sql`.
+Run these in MySQL after importing `schema.sql` and `data.sql`, or use the complete set of examples in `project/queries.sql`.
 
 ### Available copies
 

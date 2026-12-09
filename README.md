@@ -9,7 +9,7 @@
   - [Queries](./sql/queries.sql)
 - [Project report images](./project/frontend/public/assets/project-report/)
 - [Demonstration screenshots](./project/frontend/public/assets/demonstration/)
-- [All image assets](./project/frontend/public/assets/)
+
 
 ## Group information
 

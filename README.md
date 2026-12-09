@@ -62,7 +62,7 @@ The database and application are intended to support:
 
 ### ER diagram
 
-![ER diagram](<./project/frontend/public/assets/project-report/er-diagram.jpeg>)
+![ER diagram](<./project/frontend/public/assets/project-report/er-diagram.png>)
 
 ### Relational schema
 
@@ -119,7 +119,7 @@ project/
     ├── public/
     │   └── assets/
     │       ├── project-report/
-    │       │   ├── er-diagram.jpeg
+    │       │   ├── er-diagram.png
     │       │   └── relational-schema.png
     │       ├── demonstration/
     │       │   ├── home-page.jpeg

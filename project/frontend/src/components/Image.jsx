@@ -1,6 +1,7 @@
 import "../CSS/Image.css";
-import src from "../assets/library.jpg";
 import LibrarySearch from "./LibrarySearch";
+
+const src = "/assets/library-background.jpg";
 
 function Image() {
     return (

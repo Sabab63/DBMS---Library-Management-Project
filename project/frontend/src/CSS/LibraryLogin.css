@@ -7,7 +7,7 @@
     padding: 24px;
     background:
         linear-gradient(rgba(7, 33, 48, 0.62), rgba(7, 33, 48, 0.62)),
-        url("../assets/library.jpg") center / cover no-repeat;
+        url("/assets/library-background.jpg") center / cover no-repeat;
 }
 
 .library-login-card {

@@ -1,8 +1,9 @@
 
 import "../CSS/Header.css";
 import { Link } from "react-router-dom";
-import universityLogo from "../assets/UniversityLogo.png";
 import AccountMenu from "./AccountMenu";
+
+const universityLogo = "/assets/university-logo.png";
 
 function Header() {
     return (

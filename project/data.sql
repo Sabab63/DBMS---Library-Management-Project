@@ -1,5 +1,9 @@
 USE library_management;
 
+-- Seed data matches the IDs and foreign-key relationships in schema.sql.
+-- Run this file once after schema.sql on a new database.
+START TRANSACTION;
+
 INSERT INTO PUBLISHER (PUBLISHER_ID, Publisher_NAME, PUBLISHER_JOIN_DATE) VALUES
 (201, 'Penguin Random House', '2015-07-01'),
 (202, 'HarperCollins', '2018-03-12'),
@@ -118,3 +122,5 @@ INSERT INTO `Transaction` (BOOK_ID, USER_ID, Borrowed_Date, Return_by_date, Retu
 (25, 2025123, DATE_SUB(CURDATE(), INTERVAL 3 DAY), DATE_ADD(CURDATE(), INTERVAL 11 DAY), NULL),
 (27, 2025187, DATE_SUB(CURDATE(), INTERVAL 28 DAY), DATE_SUB(CURDATE(), INTERVAL 14 DAY), DATE_SUB(CURDATE(), INTERVAL 13 DAY)),
 (29, 2026239, DATE_SUB(CURDATE(), INTERVAL 1 DAY), DATE_ADD(CURDATE(), INTERVAL 13 DAY), NULL);
+
+COMMIT;

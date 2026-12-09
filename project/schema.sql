@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS `Transaction` (
   CONSTRAINT chk_due_after_borrow CHECK (Return_by_date >= Borrowed_Date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE VIEW IF NOT EXISTS BOOK_AVAILABILITY AS
+CREATE OR REPLACE VIEW BOOK_AVAILABILITY AS
 SELECT
   B.ISBN,
   B.Title AS TITLE,
@@ -91,7 +91,7 @@ LEFT JOIN `Transaction` AS T
   ON T.BOOK_ID = BS.BOOK_ID AND T.Return_date IS NULL
 GROUP BY B.ISBN, B.Title;
 
-CREATE VIEW IF NOT EXISTS USER_BORROWED_BOOKS AS
+CREATE OR REPLACE VIEW USER_BORROWED_BOOKS AS
 SELECT
   T.USER_ID,
   T.Transaction_ID,
@@ -100,7 +100,8 @@ SELECT
   T.Return_by_date,
   T.Return_date,
   CASE
-    WHEN T.Return_date IS NOT NULL THEN 0
-    ELSE GREATEST(DATEDIFF(CURDATE(), T.Return_by_date), 0) * 20
+    WHEN T.Return_date IS NULL
+      THEN GREATEST(DATEDIFF(CURDATE(), T.Return_by_date), 0) * 20
+    ELSE GREATEST(DATEDIFF(T.Return_date, T.Return_by_date), 0) * 20
   END AS LATE_FEE
 FROM `Transaction` AS T;

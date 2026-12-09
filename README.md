@@ -8,7 +8,7 @@
 |---|---|
 | Course and section | [DataBase Management System] |
 | Instructor | [MD Al Amin] |
-| Group members and student IDs | [2024394] [2025274]|
+| Group members and student IDs | Shikdar Sabab Al Ahsan (2024394); Ayan Das; Tanvir Ahmed (2025274) |
 | Submission date | [Enter date] |
 
 ## Introduction
@@ -54,7 +54,7 @@ erDiagram
     USERS ||--o{ Transaction : borrows
 ```
 
-**Final ER diagram / image:** [Insert image or link to the diagram]
+![ER diagram](<./ER%20Diagram.jpeg>)
 
 ### Relational schema
 
@@ -67,6 +67,8 @@ erDiagram
 | `BOOKS_STOCK` | `BOOK_ID` | `ISBN` references `BOOKS`; each row represents a physical copy |
 | `USERS` | `USER_ID` | Library member details |
 | `Transaction` | `Transaction_ID` | `BOOK_ID` references `BOOKS_STOCK`; `USER_ID` references `USERS`; loan dates and return date |
+
+![Relational schema](<./Relational%20Schema.png>)
 
 ### Primary keys and foreign keys
 

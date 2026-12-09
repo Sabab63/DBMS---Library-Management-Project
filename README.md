@@ -3,10 +3,6 @@
 ## Project resources
 
 - [Read the project PDF](<./project-report-assets/Project%20Title_%20Library%20Management%20System%20(1).pdf>)
-- [Open the SQL folder](./sql/)
-  - [Schema](./sql/schema.sql)
-  - [Sample data](./sql/data.sql)
-  - [Queries](./sql/queries.sql)
 - [Project report images](./project/frontend/public/assets/project-report/)
 - [Demonstration screenshots](./project/frontend/public/assets/demonstration/)
 
@@ -144,7 +140,7 @@ project/
 
 Prerequisites: MySQL Server 8.4 must be installed and running, and the MySQL command-line client (`mysql`) must be available in your terminal. This runs the database without starting the web application or backend.
 
-Open a terminal in the repository root and run the scripts in this order:
+Open a terminal in the repository root and run [schema.sql](./sql/schema.sql) first, [data.sql](./sql/data.sql) second, and [queries.sql](./sql/queries.sql) last:
 
 ```sh
 mysql -u root -p < sql/schema.sql

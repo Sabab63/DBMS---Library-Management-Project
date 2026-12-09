@@ -1,6 +1,5 @@
 # Group 3 — Library Management System
 
-> **Before submitting:** Replace the bracketed fields with confirmed project details. Add your own screenshots, query outputs, and report links where indicated.
 
 ## Group information
 
@@ -116,7 +115,23 @@ project/
     └── src/
 ```
 
-### Run the project
+### Run the database using the SQL files only
+
+Prerequisites: MySQL Server 8.4 must be installed and running, and the MySQL command-line client (`mysql`) must be available in your terminal. This runs the database without starting the web application or backend.
+
+Open a terminal in the `project` folder and run the scripts in this order:
+
+```sh
+mysql -u root -p < schema.sql
+mysql -u root -p < data.sql
+mysql -u root -p < queries.sql
+```
+
+Enter your MySQL password when prompted. `schema.sql` creates and selects the `library_management` database and its tables and views. `data.sql` inserts the sample records; run it once on a new database, since rerunning it causes duplicate-key errors. `queries.sql` runs the example reports and displays their results. Its sample transaction is commented out and does not execute.
+
+The scripts use `CREATE ... IF NOT EXISTS` and do not clear existing tables. If you only want to inspect or rerun the reports after setup, run `mysql -u root -p < queries.sql`. Avoid `backup.sql` for normal setup: it contains destructive `DROP TABLE` statements.
+
+### Run the full project with Docker
 
 Prerequisites: Docker Desktop with Docker Compose enabled.
 
@@ -127,21 +142,14 @@ Prerequisites: Docker Desktop with Docker Compose enabled.
    docker compose up --build -d
    ```
 
-3. Create the schema and add the sample data. These scripts do not drop or replace existing tables. The schema uses `IF NOT EXISTS`; the seed uses regular `INSERT` statements, so run `data.sql` only once on an empty schema. Re-running it reports duplicate primary keys rather than overwriting existing records.
+3. Initialize the schema and sample data inside the MySQL container:
 
-   ```cmd
+   ```sh
    docker compose exec -T mysql mysql -uroot -proot123 < schema.sql
    docker compose exec -T mysql mysql -uroot -proot123 < data.sql
    ```
 
-   In PowerShell, run these commands through Command Prompt:
-
-   ```powershell
-   cmd /c "docker compose exec -T mysql mysql -uroot -proot123 < schema.sql"
-   cmd /c "docker compose exec -T mysql mysql -uroot -proot123 < data.sql"
-   ```
-
-   The scripts create 15 publishers, authors, books, members, and book-author links, plus 30 physical copies and 15 sample loans. The existing `backup.sql` is a destructive dump containing `DROP TABLE`; use it only if you intend to recreate the database. Run `queries.sql` to try the example reports.
+   Run `data.sql` only once on an empty database. The scripts provide 15 publishers, authors, books, members, and book-author links, plus 30 physical copies and 15 sample loans.
 
 4. Visit:
    - Web application: <http://localhost:8081>
@@ -152,7 +160,7 @@ Stop the services with `docker compose down`. The named MySQL volume keeps datab
 
 **Demo login:** [Enter verified sample member ID and password, or describe how to create a demo account.]
 
-> The credentials and authentication configuration in the source are for local development only. Replace them with secure configuration before deploying or sharing a public instance.
+
 
 ## Views, indexes, and transactions
 
@@ -161,92 +169,5 @@ Stop the services with `docker compose down`. The named MySQL volume keeps datab
 - **Indexes:** Primary-key, unique, and foreign-key definitions are present in the SQL schema. [Document any additional standalone indexes and their purpose.]
 - **Transactions:** The API commits borrow/return updates and rolls them back when an operation fails. [Add the SQL transaction demonstration required for your presentation, if separate.]
 
-## Example SQL queries
+#
 
-Run these in MySQL after importing `schema.sql` and `data.sql`, or use the complete set of examples in `project/queries.sql`.
-
-### Available copies
-
-```sql
-SELECT ISBN, TITLE, AVAILABLE_COPIES
-FROM BOOK_AVAILABILITY
-ORDER BY TITLE;
-```
-
-### Current loans and late fees for a member
-
-```sql
-SELECT USER_ID, Transaction_ID, BOOK_ID, Borrowed_Date,
-       Return_by_date, Return_date, LATE_FEE
-FROM USER_BORROWED_BOOKS
-WHERE USER_ID = 2024394
-  AND Return_date IS NULL;
-```
-
-`2024394` is a sample member ID in the dump. Replace it with a different `USER_ID` to query another member.
-
-### Most frequently borrowed books
-
-```sql
-SELECT B.ISBN, B.Title, COUNT(T.Transaction_ID) AS borrow_count
-FROM BOOKS AS B
-JOIN BOOKS_STOCK AS BS ON BS.ISBN = B.ISBN
-JOIN `Transaction` AS T ON T.BOOK_ID = BS.BOOK_ID
-GROUP BY B.ISBN, B.Title
-ORDER BY borrow_count DESC, B.Title;
-```
-
-### Borrowing history for a member
-
-```sql
-SELECT U.USER_ID, U.First_Name, U.Last_Name, B.Title,
-       T.Borrowed_Date, T.Return_by_date, T.Return_date
-FROM USERS AS U
-JOIN `Transaction` AS T ON T.USER_ID = U.USER_ID
-JOIN BOOKS_STOCK AS BS ON BS.BOOK_ID = T.BOOK_ID
-JOIN BOOKS AS B ON B.ISBN = BS.ISBN
-WHERE U.USER_ID = 2024394
-ORDER BY T.Borrowed_Date DESC;
-```
-
-### Overdue active loans
-
-```sql
-SELECT USER_ID, Transaction_ID, BOOK_ID, Return_by_date, LATE_FEE
-FROM USER_BORROWED_BOOKS
-WHERE Return_date IS NULL
-  AND Return_by_date < CURDATE()
-ORDER BY Return_by_date;
-```
-
-## Query outputs and screenshots
-
-Add real outputs from your database run and screenshots from your demonstration. The exact results depend on the imported data and the date the queries are run.
-
-| Operation | Output or screenshot |
-|---|---|
-| Book availability | [Paste output or add screenshot] |
-| Member current loans and late fees | [Paste output or add screenshot] |
-| Most frequently borrowed books | [Paste output or add screenshot] |
-| Member borrowing history | [Paste output or add screenshot] |
-| Borrowing and returning a copy | [Paste output or add screenshot] |
-| View, index, or transaction demonstration | [Paste output or add screenshot] |
-
-## Project report checklist
-
-- [ ] Project title and group information
-- [ ] Introduction, overview, and objectives
-- [ ] Functional requirements
-- [ ] ER diagram
-- [ ] Relational schema
-- [ ] Primary-key and foreign-key explanation
-- [ ] Normalization up to 3NF
-- [ ] Database implementation details
-- [ ] SQL queries with verified outputs
-- [ ] Views, indexes, and transactions
-- [ ] Screenshots of important database operations
-- [ ] Conclusion
-
-## Conclusion
-
-[Summarize what the group implemented, how it meets the project objectives, any limitations, and possible future improvements.]

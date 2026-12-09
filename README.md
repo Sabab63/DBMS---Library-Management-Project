@@ -42,18 +42,6 @@ The database and application are intended to support:
 
 ### ER diagram
 
-The diagram summarizes the relationships reflected in the current SQL schema. Update it if your final schema differs.
-
-```mermaid
-erDiagram
-    PUBLISHER ||--o{ BOOKS : publishes
-    BOOKS ||--o{ BOOKS_STOCK : has_copies
-    BOOKS ||--o{ BOOK_AUTHOR : linked_to
-    AUTHOR ||--o{ BOOK_AUTHOR : writes
-    BOOKS_STOCK ||--o{ Transaction : loaned_in
-    USERS ||--o{ Transaction : borrows
-```
-
 ![ER diagram](<./ER%20Diagram.jpeg>)
 
 ### Relational schema

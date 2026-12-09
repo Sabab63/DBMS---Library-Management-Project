@@ -2,12 +2,14 @@
 
 ## Project resources
 
-- [Project report (PDF)](<./project-report-assets/Project%20Title_%20Library%20Management%20System%20(1).pdf>)
-- [SQL scripts folder](./project/sql/)
-  - [Schema](./project/sql/schema.sql)
-  - [Sample data](./project/sql/data.sql)
-  - [Queries](./project/sql/queries.sql)
-- [All project images](./project/frontend/public/assets/)
+- [Read the project PDF](<./project-report-assets/Project%20Title_%20Library%20Management%20System%20(1).pdf>)
+- [Open the SQL folder](./sql/)
+  - [Schema](./sql/schema.sql)
+  - [Sample data](./sql/data.sql)
+  - [Queries](./sql/queries.sql)
+- [Project report images](./project/frontend/public/assets/project-report/)
+- [Demonstration screenshots](./project/frontend/public/assets/demonstration/)
+- [All image assets](./project/frontend/public/assets/)
 
 ## Group information
 
@@ -15,7 +17,7 @@
 |---|---|
 | Course and section | [DataBase Management System] |
 | Instructor | [MD Al Amin] |
-| Submission date | [Enter date] |
+| Submission date | [10th December, 2026] |
 
 ### Group members
 
@@ -64,7 +66,7 @@ The database and application are intended to support:
 
 ### ER diagram
 
-![ER diagram](<./project/frontend/public/assets/er-diagram.jpeg>)
+![ER diagram](<./project/frontend/public/assets/project-report/er-diagram.jpeg>)
 
 ### Relational schema
 
@@ -78,7 +80,7 @@ The database and application are intended to support:
 | `USERS` | `USER_ID` | Library member details |
 | `Transaction` | `Transaction_ID` | `BOOK_ID` references `BOOKS_STOCK`; `USER_ID` references `USERS`; loan dates and return date |
 
-![Relational schema](<./project/frontend/public/assets/relational-schema.png>)
+![Relational schema](<./project/frontend/public/assets/project-report/relational-schema.png>)
 
 ### Primary keys and foreign keys
 
@@ -104,14 +106,15 @@ Primary keys uniquely identify records: for example, `ISBN` identifies a book ti
 ### Project files
 
 ```text
+sql/
+├── schema.sql
+├── data.sql
+└── queries.sql
+
 project-report-assets/
 └── Project Title_ Library Management System (1).pdf
 
 project/
-├── sql/
-│   ├── schema.sql
-│   ├── data.sql
-│   └── queries.sql
 ├── backup.sql
 ├── docker-compose.yml
 ├── backend/
@@ -120,11 +123,13 @@ project/
 └── frontend/
     ├── public/
     │   └── assets/
-    │       ├── er-diagram.jpeg
-    │       ├── relational-schema.png
-    │       ├── home-page.jpeg
-    │       ├── book-catalogue.jpeg
-    │       ├── member-profile.jpeg
+    │       ├── project-report/
+    │       │   ├── er-diagram.jpeg
+    │       │   └── relational-schema.png
+    │       ├── demonstration/
+    │       │   ├── home-page.jpeg
+    │       │   ├── book-catalogue.jpeg
+    │       │   └── member-profile.jpeg
     │       ├── university-logo.png
     │       ├── library-background.jpg
     │       ├── favicon.svg
@@ -139,7 +144,7 @@ project/
 
 Prerequisites: MySQL Server 8.4 must be installed and running, and the MySQL command-line client (`mysql`) must be available in your terminal. This runs the database without starting the web application or backend.
 
-Open a terminal in the `project` folder and run the scripts in this order:
+Open a terminal in the repository root and run the scripts in this order:
 
 ```sh
 mysql -u root -p < sql/schema.sql
@@ -149,7 +154,7 @@ mysql -u root -p < sql/queries.sql
 
 Enter your MySQL password when prompted. `sql/schema.sql` creates and selects the `library_management` database and its tables and views. `sql/data.sql` inserts the sample records and commits them; run it once on a new database, since rerunning it causes duplicate-key errors. `sql/queries.sql` contains the application queries and reports. Its borrow/return/delete demonstration is rolled back so it does not retain test changes.
 
-The schema uses `CREATE TABLE IF NOT EXISTS` and does not clear existing tables. If you only want to inspect or rerun the queries after setup, run `mysql -u root -p < sql/queries.sql`. Avoid `backup.sql` for normal setup: it contains destructive `DROP TABLE` statements.
+The schema uses `CREATE TABLE IF NOT EXISTS` and does not clear existing tables. If you only want to inspect or rerun the queries after setup, run `mysql -u root -p < sql/queries.sql`. Avoid `project/backup.sql` for normal setup: it contains destructive `DROP TABLE` statements.
 
 ### Run the full project with Docker
 
@@ -165,8 +170,8 @@ Prerequisites: Docker Desktop with Docker Compose enabled.
 3. Initialize the schema and sample data inside the MySQL container:
 
    ```sh
-   docker compose exec -T mysql mysql -uroot -proot123 < sql/schema.sql
-   docker compose exec -T mysql mysql -uroot -proot123 < sql/data.sql
+   docker compose exec -T mysql mysql -uroot -proot123 < ../sql/schema.sql
+   docker compose exec -T mysql mysql -uroot -proot123 < ../sql/data.sql
    ```
 
    Run `data.sql` only once on an empty database. The scripts provide 15 publishers, authors, books, members, and book-author links, plus 30 physical copies and 15 sample loans.
@@ -193,13 +198,13 @@ Stop the services with `docker compose down`. The named MySQL volume keeps datab
 
 ### Home page
 
-![Library management system home page](<./project/frontend/public/assets/home-page.jpeg>)
+![Library management system home page](<./project/frontend/public/assets/demonstration/home-page.jpeg>)
 
 ### Book catalogue
 
-![Library book catalogue page](<./project/frontend/public/assets/book-catalogue.jpeg>)
+![Library book catalogue page](<./project/frontend/public/assets/demonstration/book-catalogue.jpeg>)
 
 ### Member profile and borrowed books
 
-![Member profile and borrowed books page](<./project/frontend/public/assets/member-profile.jpeg>)
+![Member profile and borrowed books page](<./project/frontend/public/assets/demonstration/member-profile.jpeg>)
 

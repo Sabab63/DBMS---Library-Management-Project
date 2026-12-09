@@ -8,8 +8,23 @@
 |---|---|
 | Course and section | [DataBase Management System] |
 | Instructor | [MD Al Amin] |
-| Group members and student IDs | Shikdar Sabab Al Ahsan (2024394); Ayan Das; Tanvir Ahmed (2025274) |
 | Submission date | [Enter date] |
+
+### Group members
+
+| Student name | Student ID |
+|---|---:|
+| Shikdar Sabab Al Ahsan | 2024394 |
+| Ayan Das | 2024297 |
+| Tanvir Ahmed | 2025274 |
+
+### Individual contributions
+
+| Student name | Work completed |
+|---|---|
+| Tanvir Ahmed | Handled project files and report-related file organization. |
+| Ayan Das | Maintained and updated the project README documentation. |
+| Shikdar Sabab Al Ahsan | Implemented the project stack and application functionality. |
 
 ## Introduction
 
@@ -42,7 +57,7 @@ The database and application are intended to support:
 
 ### ER diagram
 
-![ER diagram](<./ER%20Diagram.jpeg>)
+![ER diagram](<./project-report-assets/ER%20Diagram.jpeg>)
 
 ### Relational schema
 
@@ -56,7 +71,7 @@ The database and application are intended to support:
 | `USERS` | `USER_ID` | Library member details |
 | `Transaction` | `Transaction_ID` | `BOOK_ID` references `BOOKS_STOCK`; `USER_ID` references `USERS`; loan dates and return date |
 
-![Relational schema](<./Relational%20Schema.png>)
+![Relational schema](<./project-report-assets/Relational%20Schema.png>)
 
 ### Primary keys and foreign keys
 
@@ -82,6 +97,11 @@ Primary keys uniquely identify records: for example, `ISBN` identifies a book ti
 ### Project files
 
 ```text
+project-report-assets/
+├── ER Diagram.jpeg
+├── Relational Schema.png
+└── Project Title_ Library Management System (1).pdf
+
 project/
 ├── schema.sql
 ├── data.sql

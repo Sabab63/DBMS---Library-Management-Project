@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS BOOKS_STOCK (
   BOOK_ID INT NOT NULL,
   ISBN VARCHAR(20) NOT NULL,
   PRIMARY KEY (BOOK_ID),
-  KEY fk_stock_book (ISBN),
+  KEY idx_stock_isbn_book (ISBN, BOOK_ID),
   CONSTRAINT fk_stock_book FOREIGN KEY (ISBN)
     REFERENCES BOOKS (ISBN)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -70,8 +70,9 @@ CREATE TABLE IF NOT EXISTS `Transaction` (
   Return_by_date DATE NOT NULL,
   Return_date DATE DEFAULT NULL,
   PRIMARY KEY (Transaction_ID),
-  KEY fk_transaction_user (USER_ID),
-  KEY fk_transaction_book (BOOK_ID),
+  KEY idx_transaction_user_history (USER_ID, Borrowed_Date, Transaction_ID),
+  KEY idx_transaction_user_active (USER_ID, Return_date, Borrowed_Date, Transaction_ID),
+  KEY idx_transaction_book_return (BOOK_ID, Return_date),
   CONSTRAINT fk_transaction_book FOREIGN KEY (BOOK_ID)
     REFERENCES BOOKS_STOCK (BOOK_ID),
   CONSTRAINT fk_transaction_user FOREIGN KEY (USER_ID)

@@ -99,7 +99,11 @@ Primary keys uniquely identify records: for example, `ISBN` identifies a book ti
 project-report-assets/
 ├── ER Diagram.jpeg
 ├── Relational Schema.png
-└── Project Title_ Library Management System (1).pdf
+├── Project Title_ Library Management System (1).pdf
+└── screenshots/
+    ├── home-page.jpeg
+    ├── book-catalogue.jpeg
+    └── member-profile.jpeg
 
 project/
 ├── schema.sql
@@ -169,5 +173,17 @@ Stop the services with `docker compose down`. The named MySQL volume keeps datab
 - **Indexes:** Primary-key, unique, and foreign-key definitions are present in the SQL schema. [Document any additional standalone indexes and their purpose.]
 - **Transactions:** The API commits borrow/return updates and rolls them back when an operation fails. [Add the SQL transaction demonstration required for your presentation, if separate.]
 
-#
+## Project screenshots
+
+### Home page
+
+![Library management system home page](<./project-report-assets/screenshots/home-page.jpeg>)
+
+### Book catalogue
+
+![Library book catalogue page](<./project-report-assets/screenshots/book-catalogue.jpeg>)
+
+### Member profile and borrowed books
+
+![Member profile and borrowed books page](<./project-report-assets/screenshots/member-profile.jpeg>)
 

@@ -88,7 +88,6 @@ Primary keys uniquely identify records: for example, `ISBN` identifies a book ti
 - **2NF:** The non-key data in the junction relation depends on its complete composite key; the other listed relations use single-column primary keys.
 - **3NF:** Entity details are kept with their respective entities—for example, publisher details are in `PUBLISHER`, while books refer to the publisher by key.
 
-**Normalization notes for the final schema:** [Add any exceptions or changes made during implementation.]
 
 ## Implementation
 
